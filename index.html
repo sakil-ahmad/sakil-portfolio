@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakil Ahmad | WordPress & Web Designer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --purple: #160d2a;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #2563eb;
+      --cyan: #38bdf8;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(37, 99, 235, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(22, 13, 42, 0.92), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle animated grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.85), transparent 80%);
+      pointer-events: none;
+      z-index: -1;
+      animation: gridDrift 26s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(56px, 56px); }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Automatic right-to-left motion without bounce */
+    @keyframes autoSlideRL {
+      0% {
+        transform: translateX(18px);
+      }
+      50% {
+        transform: translateX(-18px);
+      }
+      100% {
+        transform: translateX(18px);
+      }
+    }
+
+    /* h3 bounce-up motion */
+    @keyframes bounceUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-6px);
+      }
+      80% {
+        transform: translateY(2px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--gold);
+      display: inline-block;
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      animation: autoSlideRL 5.5s ease-in-out infinite;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    h3 {
+      animation: bounceUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 590px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .stat span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Stack Card */
+    .stack-card {
+      background: linear-gradient(160deg, rgba(22, 13, 42, 0.92), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    .stack-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .stack-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+
+    .note-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(250, 204, 21, 0.08);
+      border-left: 3px solid var(--gold);
+      font-size: 0.86rem;
+      color: #fef08a;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .section-head span {
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-top: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 620px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55);
+    }
+
+    .card:hover h3 {
+      transform: translateY(-3px);
+      transition: transform 0.22s ease;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    /* 2-Part Automated Code & Result Container inside Services */
+    .auto-lab {
+      margin-top: 34px;
+      background: linear-gradient(155deg, rgba(22, 13, 42, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .auto-lab-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(2, 6, 23, 0.75);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      background: rgba(37, 99, 235, 0.25);
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+
+    .two-part-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .part-box {
+      background: rgba(2, 6, 23, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .part-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .code-area {
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .code-area:focus {
+      outline: none;
+    }
+
+    .result-area {
+      padding: 16px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .preview-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .preview-card .p-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .preview-card h4 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .preview-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .preview-cta {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Demo Video Section */
+    .video-box {
+      background: linear-gradient(155deg, rgba(22, 13, 42, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(2, 6, 23, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame video,
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-placeholder {
+      text-align: center;
+      padding: 24px;
+      max-width: 420px;
+    }
+
+    .video-placeholder strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .video-placeholder span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .video-highlights h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .video-highlights p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .video-list {
+      list-style: none;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+
+    .video-list li {
+      margin-bottom: 10px;
+      padding-left: 14px;
+      border-left: 2px solid var(--gold);
+    }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-3px);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .step-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(145deg, rgba(22, 13, 42, 0.9), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      margin: 12px 0 20px;
+    }
+
+    .contact-list {
+      list-style: none;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .contact-list li {
+      margin-bottom: 8px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(2, 6, 23, 0.78);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      color: #4ade80;
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .two-part-grid, .video-box, .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">SAKIL AHMAD<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Selected Work</a>
+        <a href="#demo">Demo Video</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <span class="badge">WordPress • Elementor • WooCommerce</span>
+        <h1>Clean, Fast Websites Built to <span>Convert Visitors</span></h1>
+        <p>
+          I help businesses, educators, and online brands launch modern WordPress websites, high-converting landing pages, and smooth WooCommerce stores with responsive layouts and clean front-end polish.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a Project</a>
+          <a href="#demo" class="btn btn-outline">Watch Project Demo</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Mobile &amp; Tablet Ready</span>
+          </div>
+          <div class="stat">
+            <strong>WP + Custom</strong>
+            <span>Blocks, Builders &amp; Code</span>
+          </div>
+          <div class="stat">
+            <strong>On-Time</strong>
+            <span>Clear Milestones</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="stack-card">
+        <h2>Core Toolkit</h2>
+        <p>Practical tools chosen for maintainability, speed, and flexible client editing.</p>
+        <div class="pills">
+          <span class="pill">WordPress</span>
+          <span class="pill">Elementor</span>
+          <span class="pill">WooCommerce</span>
+          <span class="pill">Kadence</span>
+          <span class="pill">Spectra</span>
+          <span class="pill">Astra</span>
+          <span class="pill">HTML5 / CSS3</span>
+          <span class="pill">JavaScript</span>
+        </div>
+        <div class="note-box">
+          Ready for freelance client builds, redesigns, and store setup. Available for remote work worldwide.
+        </div>
+      </aside>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="container">
+      <div class="section-head">
+        <span>Services</span>
+        <h2>How I Can Help Your Business</h2>
+        <p>Focused web design and WordPress development tailored to clear business goals.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">01 // BUSINESS &amp; BRAND</span>
+          <h3>WordPress Websites</h3>
+          <p>Custom multi-page sites built with Kadence, Spectra, or Astra—structured for clarity, brand consistency, and easy content updates.</p>
+          <div class="meta">Deliverables: Responsive Pages • Forms • SEO-Ready Structure</div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">02 // E-COMMERCE</span>
+          <h3>WooCommerce Stores</h3>
+          <p>Clean product catalogs, category filtering, cart/checkout flows, and mobile-friendly shopping experiences designed to reduce friction.</p>
+          <div class="meta">Deliverables: Store Setup • Product Layouts • Checkout Flow</div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">03 // LANDING PAGES &amp; UI</span>
+          <h3>Landing Pages &amp; Redesigns</h3>
+          <p>Focused campaign pages and visual refreshes using Elementor or custom HTML/CSS/JS to turn traffic into inquiries or signups.</p>
+          <div class="meta">Deliverables: Clear CTA Hierarchy • Fast Load • Cross-Browser QA</div>
+        </article>
+      </div>
+
+      <!-- 2-Part Automated Code & Result Container -->
+      <div class="auto-lab">
+        <div class="auto-lab-top">
+          <div>
+            <span class="card-tag">AUTOMATED SERVICE SNIPPET &amp; RESULT</span>
+            <h3>2-Part Live Code &amp; Result Container</h3>
+          </div>
+          <div class="preset-tabs">
+            <button type="button" class="preset-btn active" data-preset="wp">WordPress Block</button>
+            <button type="button" class="preset-btn" data-preset="woo">WooCommerce Card</button>
+            <button type="button" class="preset-btn" data-preset="landing">Landing CTA</button>
+          </div>
+        </div>
+
+        <div class="two-part-grid">
+          <!-- Part 1: Automated Code -->
+          <div class="part-box">
+            <div class="part-header">
+              <span>PART 1 // AUTOMATED CODE</span>
+              <button type="button" class="btn btn-outline btn-sm" id="copySnippetBtn">Copy Code</button>
+            </div>
+            <textarea id="autoCodeBox" class="code-area" spellcheck="false"></textarea>
+          </div>
+
+          <!-- Part 2: Live Result -->
+          <div class="part-box">
+            <div class="part-header">
+              <span>PART 2 // LIVE RESULT</span>
+              <button type="button" class="btn btn-primary btn-sm" id="runSnippetBtn">Run Result</button>
+            </div>
+            <div id="autoResultBox" class="result-area"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work" class="container">
+      <div class="section-head">
+        <span>Selected Work</span>
+        <h2>Sample &amp; Practice Builds</h2>
+        <p>Replace these placeholder previews with your live client URLs or screenshots as you publish them.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-tag">E-COMMERCE CONCEPT</span>
+          <h3>Modern Apparel &amp; Gear Store</h3>
+          <p><strong>Goal:</strong> Create a clean storefront with structured product grids and fast mobile navigation. <strong>Approach:</strong> Built with WooCommerce + custom styling.</p>
+          <div class="meta">Stack: WordPress • WooCommerce • Custom CSS</div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">EDUCATION &amp; COURSES</span>
+          <h3>English Learning Hub &amp; Landing Page</h3>
+          <p><strong>Goal:</strong> Present course tracks, study guides, and student inquiry options clearly. <strong>Approach:</strong> Modular sections with strong call-to-action flow.</p>
+          <div class="meta">Stack: Kadence / Spectra • Responsive UI</div>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">INTERACTIVE FRONT-END</span>
+          <h3>Science &amp; Particle Showcase</h3>
+          <p><strong>Goal:</strong> Demonstrate custom canvas animation and interactive UI engineering from scratch. <strong>Approach:</strong> Zero-bloat HTML5 Canvas &amp; JS.</p>
+          <div class="meta">Stack: HTML5 Canvas • CSS3 • Vanilla JS</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Demo Video -->
+    <section id="demo" class="container">
+      <div class="section-head">
+        <span>Project Walkthrough</span>
+        <h2>30–45s Demo Video Preview</h2>
+        <p>A quick screen recording showing layout polish, responsiveness, and user flow.</p>
+      </div>
+      <div class="video-box">
+        <div class="video-frame">
+          <div class="video-placeholder">
+            <strong>Project Walkthrough Slot Ready</strong>
+            <span>Drop your 30–45s screen recording (MP4 or YouTube embed) here to showcase real layout &amp; store flow.</span>
+          </div>
+        </div>
+
+        <div class="video-highlights">
+          <span class="card-tag">WHAT CLIENTS SEE</span>
+          <h3>Clear Flow Without Fluff</h3>
+          <p>Short walkthroughs help clients evaluate design quality and usability in seconds.</p>
+          <ul class="video-list">
+            <li>Desktop-to-mobile responsive scaling</li>
+            <li>Clean typography, spacing &amp; CTA contrast</li>
+            <li>Store browsing, product layout &amp; inquiry flow</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="container">
+      <div class="section-head">
+        <span>Workflow</span>
+        <h2>Simple, Transparent Process</h2>
+        <p>Designed so clients always know what is happening and when it will be ready.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h3>Scope &amp; Goals</h3>
+          <p>We align on your target audience, required pages, features, and timeline.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h3>Layout &amp; Structure</h3>
+          <p>Clean section hierarchy, typography, and mobile-first layout planning.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h3>Build &amp; Refine</h3>
+          <p>Developing in WordPress or code, testing responsiveness, and refining details.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 04</div>
+          <h3>Launch &amp; Support</h3>
+          <p>Final checks, smooth deployment, and clear guidance for managing your site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+      <div class="contact-box">
+        <div class="contact-info">
+          <span class="card-tag">GET IN TOUCH</span>
+          <h2>Have a Project in Mind?</h2>
+          <p>
+            Share a few details about your website, store, or redesign. I will reply with a clear plan and next steps.
+          </p>
+          <ul class="contact-list">
+            <li><strong>Location:</strong> Sylhet, Bangladesh (Remote Worldwide)</li>
+            <li><strong>Specialty:</strong> WordPress, Elementor, WooCommerce &amp; Front-End</li>
+          </ul>
+        </div>
+
+        <form id="inquiryForm">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <select name="service">
+            <option value="WordPress Website">WordPress Business Website</option>
+            <option value="WooCommerce Store">WooCommerce Online Store</option>
+            <option value="Landing Page / Redesign">Landing Page or Website Redesign</option>
+            <option value="Custom Front-End">Custom HTML / CSS / JS Front-End</option>
+          </select>
+          <textarea name="message" rows="4" placeholder="Tell me about your goals, timeline, and reference sites..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Project Inquiry</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 Sakil Ahmad. Web Design &amp; WordPress Development.</span>
+    <span>Built for clarity, speed &amp; conversion.</span>
+  </footer>
+
+  <script>
+    const presets = {
+      wp: {
+        badge: "KADENCE / SPECTRA SERVICE",
+        title: "Custom WordPress Business Site",
+        desc: "Clean multi-page architecture with fast loading, inquiry forms, and easy block editing.",
+        cta: "Request WP Quote"
+      },
+      woo: {
+        badge: "WOOCOMMERCE STOREFRONT",
+        title: "High-Conversion Product & Checkout Flow",
+        desc: "Structured product cards, mobile-ready cart flow, and streamlined store layout.",
+        cta: "Build My Store"
+      },
+      landing: {
+        badge: "ELEMENTOR / CUSTOM UI",
+        title: "Focused Campaign Landing Page",
+        desc: "Clear visual hierarchy, strong call-to-action placement, and responsive polish.",
+        cta: "Launch Landing Page"
+      }
+    };
+
+    const codeBox = document.getElementById("autoCodeBox");
+    const resultBox = document.getElementById("autoResultBox");
+    const presetButtons = document.querySelectorAll(".preset-btn");
+    const runBtn = document.getElementById("runSnippetBtn");
+    const copyBtn = document.getElementById("copySnippetBtn");
+
+    function buildCodeFromPreset(key) {
+      const p = presets[key] || presets.wp;
+      return `<div class="preview-card">
+  <span class="p-badge">${p.badge}</span>
+  <h4>${p.title}</h4>
+  <p>${p.desc}</p>
+  <span class="preview-cta">${p.cta}</span>
+</div>`;
+    }
+
+    function renderResult() {
+      resultBox.innerHTML = codeBox.value;
+    }
+
+    function setPreset(key) {
+      presetButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.preset === key);
+      });
+      codeBox.value = buildCodeFromPreset(key);
+      renderResult();
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setPreset(btn.dataset.preset));
+    });
+
+    runBtn.addEventListener("click", renderResult);
+    codeBox.addEventListener("input", renderResult);
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(codeBox.value);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1400);
+      } catch {
+        codeBox.select();
+        document.execCommand("copy");
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy Code"; }, 1400);
+      }
+    });
+
+    setPreset("wp");
+
+    const form = document.getElementById("inquiryForm");
+    const statusEl = document.getElementById("formStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      statusEl.textContent = `Thanks, ${name}! Your inquiry draft is ready—connect Formspree/email or message directly to receive submissions.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
